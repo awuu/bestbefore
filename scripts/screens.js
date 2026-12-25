@@ -85,7 +85,7 @@ async function main() {
       await page.locator('.actions .button').first().click(); await page.locator('.term-other').click(); await shot('09-calendar');
       await escape();
       await push({ ...empty, items: trouble(n) }); await shot('10-trouble');
-      await page.locator('.row').first().click(); await shot('11-changed'); await escape();
+      await page.locator('.row', { hasText: n[0] }).first().click(); await shot('11-changed'); await escape();
       await page.locator('.row').last().click(); await shot('12-long-name'); await escape();
       const late = Array.from({ length: 12 }, (_, i) => item('Downloads', `${i + 1}-${n[0]}`, -9 * DAY, -DAY));
       await push({ ...empty, items: late, holds: ['batch', 'clock'] }); await shot('13-batch-clock');
@@ -107,7 +107,7 @@ async function main() {
       await shot('20-drop');
       await page.evaluate(() => dispatchEvent(new DragEvent('dragleave')));
       await push({ ...empty, items: items.slice(0, 3), remind: items.slice(0, 3).map((i) => i.id) });
-      if (await page.locator('dialog').count()) { await shot('21-reminder'); await escape(); } else problems.push(`${language}: no reminder, window not in front`);
+      if (await page.locator('dialog').count()) { await shot('21-reminder'); await escape(); await page.waitForTimeout(1000); /* the app notes the reminder and sends its own state */ } else problems.push(`${language}: no reminder, window not in front`);
       await push(empty);
     }
   }
