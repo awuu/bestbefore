@@ -1,10 +1,19 @@
-<p align="center"><img src="docs/icon.png" width="96" alt=""></p>
-<h1 align="center">BestBefore</h1>
-<p align="center">Задайте файлам срок годности. Они уберутся сами.</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+    <img src="docs/hero-light.png" width="860" alt="BestBefore. Задайте файлам срок годности. Они уберутся сами.">
+  </picture>
+</p>
+
+<p align="center">Небольшое приложение для Windows: вы один раз решаете, сколько нужен файл.</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Скачать для Windows</b></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.pl.md">Polski</a> · <a href="README.zh-CN.md">简体中文</a> · Русский</p>
 
-<p align="center"><img src="docs/demo.gif" width="360" alt="Файл перетаскивают в окно, он получает срок, а после напоминания остаётся дольше"></p>
-<p align="center"><a href="../../releases/latest"><b>Скачать для Windows</b></a></p>
+<p align="center"><img src="docs/demo.gif" width="380" alt="Файл получает срок, а после напоминания остаётся дольше"></p>
 
 Этот PDF нужен неделю, а снимок экрана один день. Потом они лежат в «Загрузках» три года.
 
@@ -18,12 +27,20 @@ BestBefore спрашивает один раз, сразу при получе�
 - Быстрый просмотр изображений, видео, звука, PDF и текста
 - Одинаковый срок для каждого нового файла в папке, например в «Загрузках»
 
+<p align="center"><img src="docs/look.gif" width="860" alt="Быстрый просмотр изображения, видео и PDF"></p>
+
+<p align="center"><img src="docs/folders.gif" width="380" alt="Правило для «Загрузок» задаёт сроки новым файлам"></p>
+
+<p align="center"><img src="docs/languages.png" width="860" alt="Один и тот же список на четырёх языках"></p>
+
 ## Безопасность файлов
 
 - Файлы попадают только в корзину. Приложение никогда не удаляет их навсегда.
 - Ничего не исчезает без напоминания и как минимум 24 часов после него. Для «Сегодня» это один час.
 - Файл, изменённый или перемещённый после назначения срока, ждёт вашего решения.
 - При любом сомнении файл остаётся, а приложение объясняет почему.
+
+<p align="center"><img src="docs/safety.png" width="860" alt="Приложение объясняет, почему файл остаётся"></p>
 
 ## Установка
 

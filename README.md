@@ -1,10 +1,19 @@
-<p align="center"><img src="docs/icon.png" width="96" alt=""></p>
-<h1 align="center">BestBefore</h1>
-<p align="center">Give files a best-before date. They clean themselves up.</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+    <img src="docs/hero-light.png" width="860" alt="BestBefore. Give files a best-before date. They clean themselves up.">
+  </picture>
+</p>
+
+<p align="center">A small Windows app that lets you decide once how long you need a file.</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Download for Windows</b></a>
+</p>
+
 <p align="center">English · <a href="README.pl.md">Polski</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a></p>
 
-<p align="center"><img src="docs/demo.gif" width="360" alt="A file is dropped on the window, gets a date, and is kept longer when the reminder comes"></p>
-<p align="center"><a href="../../releases/latest"><b>Download for Windows</b></a></p>
+<p align="center"><img src="docs/demo.gif" width="380" alt="A file is dropped on the window and gets three days. When the reminder comes, it is kept seven days longer"></p>
 
 You need that PDF for a week and that screenshot for a day. Then they sit in Downloads for three years, because cleaning up means going through hundreds of files and deciding about each one.
 
@@ -12,19 +21,37 @@ BestBefore asks once, right when you get the file: how long do you need it? You 
 
 ## What it does
 
-![The list of dates, the details of one file and folder rules](docs/light.png)
+<p align="center"><img src="docs/light.png" width="860" alt="The details of a file, the calendar and the rules for folders"></p>
 
 - **Set a date in one click.** Right-click a file or drop it on the window, then pick today, 3, 7 or 30 days, or your own date.
 - **See what goes next.** The ring around each file empties as its date gets closer.
 - **Keep it longer.** One click adds 7 days, in the app or in the notification.
-- **Take a quick look.** Open a picture, film, sound, PDF or text file from the list, so you know what you are deciding about.
-- **Keep a folder tidy.** Every new file in a folder such as Downloads gets the same number of days. Files that are already there are left alone.
 
-![The dark theme: the list, a reminder and history](docs/dark.png)
+### Look before you decide
 
-It follows the light or dark theme of Windows and speaks English, Polish, Simplified Chinese and Russian.
+Open a picture, film, sound, PDF or text file straight from the list. The look is read-only.
+
+<p align="center"><img src="docs/look.gif" width="860" alt="A picture, a film and a PDF open in the quick look window next to the list"></p>
+
+<p align="center"><img src="docs/look.png" width="860" alt="A picture, a film and a PDF in the quick look window"></p>
+
+### Keep a folder tidy
+
+Every new file in a folder such as Downloads gets the same number of days. Files that are already there are left alone.
+
+<p align="center"><img src="docs/folders.gif" width="380" alt="The rule for Downloads is switched on and set to three days. Two new files get their dates by themselves"></p>
+
+### Light, dark, four languages
+
+It follows the theme of Windows and speaks English, Polish, Simplified Chinese and Russian. Both change without a restart.
+
+<p align="center"><img src="docs/languages.gif" width="380" alt="The settings change through four languages and then to the dark theme"></p>
+
+<p align="center"><img src="docs/languages.png" width="860" alt="The same list in English, Polish, Simplified Chinese and Russian"></p>
 
 ## Your files stay safe
+
+<p align="center"><img src="docs/safety.png" width="860" alt="The app says why a file stays, asks after an edit, and stops when it is unsure"></p>
 
 - Files only ever go to the Recycle Bin. There is no code in the app that deletes your files for good.
 - Nothing moves without a reminder first, and at least 24 hours pass after it. For "Today" it is one hour.
@@ -32,6 +59,8 @@ It follows the light or dark theme of Windows and speaks English, Polish, Simpli
 - If a different file now has the same name, it is left alone.
 - If the Recycle Bin is off, almost full or too small for the file, the file stays and the app says why.
 - More than 10 overdue files, a jump of the clock or a damaged data file put everything on hold until you agree.
+
+<p align="center"><img src="docs/dark.png" width="860" alt="The dark theme: the list, a reminder and the history"></p>
 
 ## Install
 
@@ -47,6 +76,8 @@ Get-FileHash .\BestBefore-Setup-1.0.0.exe
 The installer needs no administrator rights. Uninstalling removes autostart and the right-click entry, and asks whether to remove your list too.
 
 ## Shortcut and background work
+
+<p align="center"><img src="docs/start.png" width="860" alt="First start: the language, one question about background work, and the empty list"></p>
 
 On the first start the app asks whether it should work in the background. You can change the answer in Settings.
 

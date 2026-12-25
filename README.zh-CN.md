@@ -1,10 +1,19 @@
-<p align="center"><img src="docs/icon.png" width="96" alt=""></p>
-<h1 align="center">BestBefore</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+    <img src="docs/hero-light.png" width="860" alt="BestBefore：给文件设置保留期限，到期自动清理。">
+  </picture>
+</p>
+
 <p align="center">给文件设置保留期限，到期自动清理。</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>下载 Windows 版</b></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.pl.md">Polski</a> · 简体中文 · <a href="README.ru.md">Русский</a></p>
 
-<p align="center"><img src="docs/demo.gif" width="360" alt="把文件拖到窗口上设置期限，收到提醒后再保留几天"></p>
-<p align="center"><a href="../../releases/latest"><b>下载 Windows 版</b></a></p>
+<p align="center"><img src="docs/demo.gif" width="380" alt="把文件拖到窗口上设置期限，收到提醒后再保留几天"></p>
 
 那个 PDF 只需要一周，那张截图只需要一天，结果它们在“下载”文件夹里待了三年。
 
@@ -18,12 +27,20 @@ BestBefore 只在你拿到文件时问一次：需要保留多久？到期前会
 - 快速预览图片、视频、音频、PDF 和文本
 - 为某个文件夹（例如“下载”）中的新文件自动设置期限
 
+<p align="center"><img src="docs/look.gif" width="860" alt="快速预览图片、视频和 PDF"></p>
+
+<p align="center"><img src="docs/folders.gif" width="380" alt="“下载”文件夹的规则为新文件设置期限"></p>
+
+<p align="center"><img src="docs/languages.png" width="860" alt="四种语言的同一列表"></p>
+
 ## 文件安全
 
 - 文件只会移到回收站，应用绝不会永久删除文件。
 - 移动之前一定先提醒，并且提醒后至少等待 24 小时。“今天”期限为一小时。
 - 设置期限后修改或移动过的文件会等待你确认。
 - 只要有疑问，文件就会保留，并说明原因。
+
+<p align="center"><img src="docs/safety.png" width="860" alt="应用会说明文件为何保留"></p>
 
 ## 安装
 
