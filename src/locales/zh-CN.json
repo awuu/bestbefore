@@ -69,7 +69,7 @@
   "remind.title": {
     "other": "{count} 个文件即将移走"
   },
-  "remind.body": "它们会在下列时间移到回收站。",
+  "remind.body": "将在下列时间移到回收站。",
   "toast.one.title": "{name}：{when}移走",
   "toast.one.body": "文件将移到回收站。",
   "toast.changed.title": "{name} 被修改过",

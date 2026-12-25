@@ -251,7 +251,7 @@ export function openReminder(context) {
     };
     return [
       el('h2', { class: 'sheet-title' }, t('remind.title', { count: items.length })),
-      el('p', { class: 'sheet-text' }, t('remind.body')),
+      el('p', { class: 'sheet-text' }, t('remind.body', { count: items.length })),
       el('ul', { class: 'surface scroll', tabindex: 0 }, items.map(line)),
       button(t('action.keep7'), async () => { await app.extend(ids); close(); }, { kind: 'primary' }),
       button(t(items.length === 1 ? 'action.letGo' : 'action.letGoMany'), async () => {

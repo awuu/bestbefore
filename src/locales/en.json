@@ -72,7 +72,7 @@
     "one": "{count} file goes soon",
     "other": "{count} files go soon"
   },
-  "remind.body": "They will move to the Recycle Bin at the times below.",
+  "remind.body": { "one": "It will move to the Recycle Bin at the time below.", "other": "They will move to the Recycle Bin at the times below." },
   "toast.one.title": "{name} goes {when}",
   "toast.one.body": "It will move to the Recycle Bin.",
   "toast.changed.title": "{name} was edited",

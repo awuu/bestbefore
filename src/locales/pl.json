@@ -78,7 +78,7 @@
     "many": "Wkrótce zniknie {count} plików",
     "other": "Wkrótce znikną {count} pliki"
   },
-  "remind.body": "Trafią do Kosza w terminach podanych niżej.",
+  "remind.body": { "one": "Trafi do Kosza w czasie podanym niżej.", "few": "Trafią do Kosza w terminach podanych niżej.", "many": "Trafią do Kosza w terminach podanych niżej.", "other": "Trafią do Kosza w terminach podanych niżej." },
   "toast.one.title": "{name}: zniknie {when}",
   "toast.one.body": "Plik trafi do Kosza.",
   "toast.changed.title": "{name}: plik się zmienił",
