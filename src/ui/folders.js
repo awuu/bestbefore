@@ -59,9 +59,14 @@ export function foldersView(context) {
         button(t('folders.add'), () => { adding = true; draw(); }, { kind: 'primary' })));
       return;
     }
+    const buttons = [...node.querySelectorAll('button')];
+    const focused = buttons.indexOf(document.activeElement);
     node.replaceChildren(
       ...(state.rules.length ? [el('ul', { class: 'surface' }, state.rules.map(row)), el('p', { class: 'hint' }, t('folders.note'))] : []),
       adding ? form() : button(t('folders.add'), () => { adding = true; draw(); }, { kind: 'soft', iconName: 'plus' }));
+    // The same button keeps the keyboard focus, unless a folder or the form came or went.
+    const now = node.querySelectorAll('button');
+    if (focused >= 0 && now.length === buttons.length) now[focused].focus();
   }
 
   node.update = () => {

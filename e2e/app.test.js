@@ -237,6 +237,29 @@ test('a new language reaches the whole window, even while something else is bein
   });
 });
 
+test('a refresh does not take the keyboard focus away', async () => {
+  await using({
+    seed: async (box) => ({
+      items: [await entry(box, 'Desktop/a.txt'), await entry(box, 'Desktop/b.txt', { to: 40 * DAY })],
+      rules: [{ id: '3f0c1a52-7d1e-4b7a-9c55-0d5f6a7b8c9d', path: path.join(box.root, 'Downloads'), days: 7, enabled: false, enabledAt: 0, known: { ids: {}, names: {} } }],
+      history: [{ id: '8a4b2c61-1e2f-4d3a-8b7c-6e5d4c3b2a1f', name: 'old.txt', folder: box.root, size: 1, at: Date.now() - DAY }],
+    }),
+  }, async ({ page }) => {
+    for (const [tab, target] of [['Dates', '.row'], ['Folders', '.switch'], ['History', '.view button']]) {
+      await page.getByRole('tab', { name: tab }).click();
+      await page.locator(target).last().focus();
+      for (const remindDays of [2, 1]) await page.evaluate((days) => window.app.settings({ remindDays: days }), remindDays);
+      await page.waitForTimeout(200);
+      assert.equal(await page.locator(target).last().evaluate((node) => node === document.activeElement), true, tab);
+    }
+    await page.getByRole('tab', { name: 'Folders' }).click();
+    await page.locator('.switch').press('Space');
+    await page.locator('.switch[aria-checked=true]').waitFor();
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('.switch').evaluate((node) => node === document.activeElement), true, 'after switching');
+  });
+});
+
 test('settings work: language without a restart, theme, and keyboard control', async () => {
   await using({ seed: async (box) => ({ items: [await entry(box, 'Desktop/a.txt')] }) }, async ({ box, app, page }) => {
     await page.getByRole('button', { name: 'Settings' }).click();

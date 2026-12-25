@@ -109,10 +109,13 @@ export function filesView(context) {
       rows.delete(id);
       if (first) row.remove(); else fold(row);
     }
+    // Taking a section out and putting it back would drop the keyboard focus, so they move only when the order is wrong.
+    const wanted = Object.keys(groups).filter((name) => groups[name].length).map((name) => sections.get(name));
+    const present = [...list.children].filter((box) => wanted.includes(box));
+    if (wanted.some((box, index) => box !== present[index])) list.append(...wanted);
     for (const name of Object.keys(groups)) {
       const box = sections.get(name);
-      if (groups[name].length) list.append(box);
-      else setTimeout(() => { if (!box.items.querySelector('li:not([inert])')) box.remove(); }, first || calm() ? 0 : 250);
+      if (!groups[name].length) setTimeout(() => { if (!box.items.querySelector('li:not([inert])')) box.remove(); }, first || calm() ? 0 : 250);
     }
     drawNotices();
     drawEmpty();
