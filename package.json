@@ -12,7 +12,7 @@
     "start": "electron .",
     "lint": "eslint .",
     "test": "node --test \"test/*.test.js\"",
-    "test:app": "node --test --test-concurrency=2 \"e2e/*.test.js\"",
+    "test:app": "electron --version && node --test --test-concurrency=2 \"e2e/*.test.js\"",
     "icons": "electron scripts/make-icons.js",
     "screens": "node scripts/screens.js",
     "build": "electron-builder --win --publish never"
