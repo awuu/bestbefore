@@ -68,6 +68,7 @@ function parse(text) {
 
 export class Store {
   #writable = true;
+  #last = Promise.resolve();
 
   /** `fs` needs readFile, writeFile, rename, mkdir and copyFile from node:fs/promises. */
   constructor(fs, folder, now = Date.now) {
@@ -139,7 +140,19 @@ export class Store {
     this.skipBackup = true;
   }
 
-  async save() {
+  /** Saves wait for each other: a check and a changed setting may ask at the same moment and share one temporary file. */
+  save() {
+    const mine = this.#last.then(() => this.#write());
+    this.#last = mine.catch(() => {}); // a failed save is reported to its caller and does not stop the next one
+    return mine;
+  }
+
+  /** Resolves when every save asked for so far has ended. */
+  idle() {
+    return this.#last;
+  }
+
+  async #write() {
     if (!this.#writable) throw new Error('read-only');
     this.state.history = this.state.history.slice(0, HISTORY_LIMIT);
     await this.fs.mkdir(this.folder, { recursive: true });

@@ -134,3 +134,30 @@ test('works on a real disk, with a backup and no leftovers', async () => {
     await rm(folder, { recursive: true });
   }
 });
+
+test('many saves at the same moment do not disturb each other', async () => {
+  const folder = await mkdtemp(path.join(os.tmpdir(), 'bestbefore-store-'));
+  try {
+    const store = new Store(fsp, folder);
+    for (let round = 0; round < 10; round += 1) {
+      await Promise.all(Array.from({ length: 8 }, (_, i) => {
+        store.state.settings.remindDays = round * 8 + i;
+        return store.save();
+      }));
+      const again = new Store(fsp, folder);
+      assert.equal(await again.load(), 'ok');
+      assert.equal(again.state.settings.remindDays, round * 8 + 7);
+    }
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+});
+
+test('a failed save is reported and the next one still works', async () => {
+  const { store, fs } = await filled();
+  const real = fs.writeFile;
+  fs.writeFile = () => Promise.reject(Object.assign(new Error('full'), { code: 'ENOSPC' }));
+  await assert.rejects(store.save(), /full/);
+  fs.writeFile = real;
+  await store.save();
+});

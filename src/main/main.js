@@ -322,6 +322,7 @@ function start() {
     reminders.withdraw(() => false);
     hideTray();
     await engine.idle();
+    await store.idle();
     app.exit(0);
   });
 }
