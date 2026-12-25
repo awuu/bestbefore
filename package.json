@@ -1,0 +1,29 @@
+{
+  "type": "module",
+  "name": "bestbefore",
+  "productName": "BestBefore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Give files a best-before date. They clean themselves up.",
+  "author": "Adrian Wolszczak",
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "lint": "eslint .",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/onest": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "gifenc": "^1.0.3",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  }
+}
