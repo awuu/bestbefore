@@ -53,7 +53,9 @@ test('the disk with the test folder is local, a network path is not', () => {
 });
 
 test('the usage of the Recycle Bin is a number', async () => {
-  assert.ok(await win32.binUsage(win32.volumeOf(folder).root) >= 0);
+  const bytes = await win32.binUsage(win32.volumeOf(folder).root);
+  assert.equal(typeof bytes, 'number');
+  assert.ok(bytes >= 0);
 });
 
 test('the boot number is stable', () => {

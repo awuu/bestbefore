@@ -104,12 +104,13 @@ async function bin(file) {
   for (const root of [win32.HKCU, win32.HKLM]) {
     if (win32.readValue(root, POLICY, 'NoRecycleFiles')) return { known: true, enabled: false, capacity: 0, used: 0 };
   }
+  // Windows writes the settings of a disk down only once its Recycle Bin was used or asked about, so ask first.
+  const used = await binUsed(volume.root);
+  if (used === null) return { known: false };
   const key = `${BIN}\\Volume\\${guid}`;
   const capacity = win32.readValue(win32.HKCU, key, 'MaxCapacity');
   const nuke = win32.readValue(win32.HKCU, key, 'NukeOnDelete');
   if (typeof capacity !== 'number' || win32.readValue(win32.HKCU, POLICY, 'RecycleBinSize') !== null) return { known: false };
-  const used = await binUsed(volume.root);
-  if (used === null) return { known: false };
   return { known: true, enabled: nuke !== 1, capacity: capacity * MB, used };
 }
 
