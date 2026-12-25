@@ -106,7 +106,7 @@ export function needsAnswer(item, now, limits = LIMITS) {
 
 export function groupItems(items, now, limits = LIMITS) {
   const groups = { attention: [], today: [], week: [], later: [] };
-  const sorted = [...items].sort((a, b) => a.expiresAt - b.expiresAt || a.name.localeCompare(b.name));
+  const sorted = [...items].sort((a, b) => a.expiresAt - b.expiresAt || a.name.localeCompare(b.name, undefined, { numeric: true }));
   for (const item of sorted) {
     const days = daysBetween(now, removalAt(item, now, limits));
     if (needsAnswer(item, now, limits)) groups.attention.push(item);

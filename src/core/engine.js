@@ -32,6 +32,11 @@ export class Engine {
     return result;
   }
 
+  /** Resolves once everything started so far is finished and saved. */
+  idle() {
+    return this.#busy;
+  }
+
   #pick(ids) {
     return this.items.filter((item) => ids.includes(item.id));
   }
