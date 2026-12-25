@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: The tag matches the version
+        shell: pwsh
+        run: if ("v$((Get-Content package.json | ConvertFrom-Json).version)" -ne $env:GITHUB_REF_NAME) { throw 'version and tag differ' }
+      - run: npm run build
+      - run: node scripts/check-build.js
+      - run: ./scripts/check-installer.ps1
+        shell: pwsh
+      - name: Checksums and release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem dist/BestBefore-*.exe
+          $files | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content dist/SHA256SUMS.txt
+          gh release create $env:GITHUB_REF_NAME $files.FullName dist/SHA256SUMS.txt --draft --generate-notes --title "BestBefore $($env:GITHUB_REF_NAME.TrimStart('v'))"
