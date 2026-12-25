@@ -1,0 +1,43 @@
+appId: io.github.bestbefore.desktop
+productName: BestBefore
+copyright: Copyright © 2026 Adrian Wolszczak
+directories:
+  output: dist
+files:
+  - src/**
+  - package.json
+  - LICENSE
+  - "!node_modules/koffi/{doc,src,vendor}"
+  - "!**/*.{md,d.ts,map}"
+asarUnpack:
+  - node_modules/@koromix/**
+electronLanguages: [en-US, pl, zh-CN, ru]
+npmRebuild: false
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: x64
+    - target: portable
+      arch: x64
+nsis:
+  artifactName: BestBefore-Setup-${version}.exe
+  include: build/installer.nsh
+  oneClick: false
+  perMachine: false
+  # The uninstaller removes its whole folder. With a folder chosen by the user, that could be a
+  # folder with the user's own files, so the choice is not offered.
+  allowToChangeInstallationDirectory: false
+  displayLanguageSelector: true
+  installerLanguages: [en_US, pl_PL, zh_CN, ru_RU]
+  createDesktopShortcut: false
+  deleteAppDataOnUninstall: false
+  uninstallDisplayName: BestBefore
+portable:
+  artifactName: BestBefore-Portable-${version}.exe
