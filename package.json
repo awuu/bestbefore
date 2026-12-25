@@ -2,7 +2,7 @@
   "type": "module",
   "name": "bestbefore",
   "productName": "BestBefore",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Give files a best-before date. They clean themselves up.",
   "author": "Adrian Wolszczak",
@@ -11,7 +11,11 @@
   "scripts": {
     "start": "electron .",
     "lint": "eslint .",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "test:app": "node --test --test-concurrency=2 \"e2e/*.test.js\"",
+    "icons": "electron scripts/make-icons.js",
+    "screens": "node scripts/screens.js",
+    "build": "electron-builder --win --publish never"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
