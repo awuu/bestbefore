@@ -5,8 +5,8 @@ import { LIMITS, MINUTE } from '../core/expiry.js';
 
 export const APP_ID = 'io.github.bestbefore.desktop';
 export const AUTHOR = 'Adrian Wolszczak';
-/** The author's GitHub page. While it is null, Settings show the name without a link. */
-export const AUTHOR_URL = null;
+/** The author's GitHub page, linked at the bottom of Settings. */
+export const AUTHOR_URL = 'https://github.com/awuu';
 export const TOAST_CLSID = '{7E0B6B55-6C0F-4C0B-9A57-0C6B1C1E5D21}';
 export const ROOT = path.join(import.meta.dirname, '..');
 export const PORTABLE_FILE = process.env.PORTABLE_EXECUTABLE_FILE ?? null;
