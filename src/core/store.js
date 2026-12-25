@@ -34,6 +34,18 @@ export function validRule(r) {
     && r.known.ids !== null && r.known.names !== null;
 }
 
+/** Antivirus and backup programs can hold a file for a moment, so a refusal is tried again. */
+async function patiently(work) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await work();
+    } catch (error) {
+      if (!['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt === 12) throw error;
+      await new Promise((resolve) => { setTimeout(resolve, 25 * attempt); });
+    }
+  }
+}
+
 function parse(text) {
   const data = JSON.parse(text);
   if (!data || typeof data !== 'object' || !Number.isInteger(data.version)) throw new Error('damaged');
@@ -70,15 +82,11 @@ export class Store {
 
   async #read(file) {
     let text;
-    for (let attempt = 1; text === undefined; attempt += 1) {
-      try {
-        text = await this.fs.readFile(file, 'utf8');
-      } catch (error) {
-        if (error.code === 'ENOENT') return { absent: true };
-        // Antivirus programs can hold a file for a moment. That is not damage.
-        if (attempt === 5) throw error;
-        await new Promise((resolve) => { setTimeout(resolve, 200); });
-      }
+    try {
+      text = await patiently(() => this.fs.readFile(file, 'utf8'));
+    } catch (error) {
+      if (error.code === 'ENOENT') return { absent: true };
+      throw error; // not readable right now is not the same as damaged
     }
     try {
       return parse(text);
@@ -136,14 +144,16 @@ export class Store {
     this.state.history = this.state.history.slice(0, HISTORY_LIMIT);
     await this.fs.mkdir(this.folder, { recursive: true });
     await this.fs.writeFile(this.temp, JSON.stringify(this.state), { encoding: 'utf8', flush: true });
+    // The main file is only ever replaced in one step, so there is no moment without it.
     if (!this.skipBackup) {
       try {
-        await this.fs.rename(this.file, this.backup);
+        await patiently(() => this.fs.copyFile(this.file, `${this.backup}.tmp`));
+        await patiently(() => this.fs.rename(`${this.backup}.tmp`, this.backup));
       } catch (error) {
         if (error.code !== 'ENOENT') throw error;
       }
     }
-    await this.fs.rename(this.temp, this.file);
+    await patiently(() => this.fs.rename(this.temp, this.file));
     this.skipBackup = false;
   }
 }

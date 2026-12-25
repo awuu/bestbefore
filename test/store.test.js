@@ -100,6 +100,21 @@ test('when the list cannot be saved, no file is moved', async () => {
   assert.equal(env.disk.trashed.length, 0);
 });
 
+test('a file held by another program for a moment does not stop saving', async () => {
+  const env = await filled();
+  const rename = env.fs.rename.bind(env.fs);
+  let refusals = 3;
+  env.fs.rename = async (from, to) => {
+    if (refusals > 0) {
+      refusals -= 1;
+      throw Object.assign(new Error('held'), { code: 'EPERM' });
+    }
+    return rename(from, to);
+  };
+  await env.engine.check();
+  assert.equal(refusals, 0);
+});
+
 test('works on a real disk, with a backup and no leftovers', async () => {
   const folder = await mkdtemp(path.join(os.tmpdir(), 'bestbefore-store-'));
   try {
