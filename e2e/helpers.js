@@ -10,6 +10,8 @@ import { emptyState } from '../src/core/store.js';
 export const HOUR = 3_600_000;
 export const DAY = 24 * HOUR;
 const ROOT = path.join(import.meta.dirname, '..');
+// A window beyond the edge of the screen would count as hidden, and its page would stop drawing.
+const VISIBLE = ['--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows'];
 
 // Not the system temp folder: that one lies in AppData, where the app rightly refuses to work.
 export async function sandbox(base = process.env.RUNNER_TEMP ?? os.homedir()) {
@@ -50,13 +52,15 @@ export async function seed(box, { items = [], history = [], rules = [], settings
 
 export const saved = async (box) => JSON.parse(await readFile(path.join(box.data, 'data.json'), 'utf8'));
 
-export async function launch(box, { args = [], env = {}, executablePath } = {}) {
+export async function launch(box, { args = [], env = {} } = {}) {
   const app = await _electron.launch({
-    executablePath: executablePath ?? electron,
-    args: executablePath ? [`--user-data-dir=${box.data}`, ...args] : [ROOT, ...args],
-    env: { ...process.env, BESTBEFORE_DATA: box.data, BESTBEFORE_HOME: box.root, BESTBEFORE_NO_SYSTEM: '1', ...env },
+    executablePath: electron,
+    args: [...VISIBLE, ROOT, ...args],
+    env: { ...process.env, BESTBEFORE_DATA: box.data, BESTBEFORE_HOME: box.root, BESTBEFORE_NO_SYSTEM: '1', BESTBEFORE_QUIET: '1', ...env },
   });
   const page = await app.firstWindow();
+  // The window stays out of sight, but acts as if somebody was looking at it.
+  await (await page.context().newCDPSession(page)).send('Emulation.setFocusEmulationEnabled', { enabled: true });
   const problems = [];
   page.on('pageerror', (error) => problems.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') problems.push(message.text()); });

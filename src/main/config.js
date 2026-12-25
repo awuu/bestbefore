@@ -19,6 +19,8 @@ export const DATA_FOLDER = env.BESTBEFORE_DATA ?? null;
 export const HOME_FOLDER = env.BESTBEFORE_HOME ?? null;
 /** Keeps a test away from the registry, autostart, the keyboard shortcut and the tray. */
 export const NO_SYSTEM = env.BESTBEFORE_NO_SYSTEM === '1';
+/** Keeps every window beyond the edge of the screen, so tests do not disturb whoever uses the computer. */
+export const QUIET = env.BESTBEFORE_QUIET === '1';
 /** Shortens the waiting periods so the whole path fits in a minute. The rules stay the same. */
 export const FAST = env.BESTBEFORE_FAST === '1';
 

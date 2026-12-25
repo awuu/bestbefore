@@ -1,6 +1,7 @@
 // The main window, the small picker next to the cursor and the quick look.
 import path from 'node:path';
 import { BrowserWindow, nativeTheme, screen } from 'electron';
+import { QUIET } from './config.js';
 import { ORIGIN } from './protocol.js';
 
 const COLORS = {
@@ -16,11 +17,23 @@ let main = null;
 let picker = null;
 let look = null;
 
+/** Brings a window to the front. During quiet tests it is drawn out of sight and never takes the keyboard. */
+function present(window) {
+  if (QUIET) {
+    window.setPosition(-20_000, 0);
+    window.showInactive();
+    return;
+  }
+  window.show();
+  window.focus();
+}
+
 function create({ plugins = false, ...options }) {
   const window = new BrowserWindow({
     show: false,
     backgroundColor: colors().background,
     autoHideMenuBar: true,
+    skipTaskbar: QUIET,
     ...options,
     webPreferences: {
       preload: path.join(import.meta.dirname, 'preload.cjs'),
@@ -47,8 +60,7 @@ export function mainWindow() {
 export function showMain(target) {
   if (main) {
     if (main.isMinimized()) main.restore();
-    main.show();
-    main.focus();
+    present(main);
     if (target) main.webContents.send('open', target);
     return main;
   }
@@ -62,7 +74,8 @@ export function showMain(target) {
     titleBarOverlay: overlay(),
   });
   main.once('ready-to-show', () => {
-    main?.show();
+    if (!main) return;
+    present(main);
     if (target) main?.webContents.send('open', target);
   });
   main.on('closed', () => {
@@ -103,18 +116,14 @@ export function pickerWindow() {
 
 export function showPicker() {
   if (picker) {
-    picker.show();
-    picker.focus();
+    present(picker);
     return picker;
   }
   picker = create({
     ...besideCursor(PICKER), frame: false, resizable: false, maximizable: false, minimizable: false,
     fullscreenable: false, alwaysOnTop: true, title: 'BestBefore',
   });
-  picker.once('ready-to-show', () => {
-    picker?.show();
-    picker?.focus();
-  });
+  picker.once('ready-to-show', () => { if (picker) present(picker); });
   picker.on('closed', () => { picker = null; });
   picker.loadURL(`${ORIGIN}/ui/index.html?view=picker`);
   return picker;
@@ -147,7 +156,7 @@ export function showLook(id) {
   window.webContents.on('will-frame-navigate', (event) => {
     if (!event.isMainFrame && !event.url.startsWith('bb://file/') && !event.url.startsWith('chrome-extension://')) event.preventDefault();
   });
-  window.once('ready-to-show', () => window.show());
+  window.once('ready-to-show', () => present(window));
   window.on('closed', () => { if (look === window) look = null; });
   window.loadURL(`${ORIGIN}/ui/index.html?view=look&id=${id}`);
 }

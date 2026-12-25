@@ -106,7 +106,6 @@ async function main() {
       });
       await shot('20-drop');
       await page.evaluate(() => dispatchEvent(new DragEvent('dragleave')));
-      await page.bringToFront();
       await push({ ...empty, items: items.slice(0, 3), remind: items.slice(0, 3).map((i) => i.id) });
       if (await page.locator('dialog').count()) { await shot('21-reminder'); await escape(); } else problems.push(`${language}: no reminder, window not in front`);
       await push(empty);

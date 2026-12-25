@@ -83,7 +83,6 @@ test('the whole path: reminder, the wait after it, the Recycle Bin, history', as
     seed: async (box) => ({ items: [await entry(box, 'Downloads/letter.pdf', { from: -HOUR, to: 13_000 }), await entry(box, 'Downloads/stays.pdf')] }),
   }, async ({ box, page }) => {
     const file = path.join(box.root, 'Downloads', 'letter.pdf');
-    await page.bringToFront();
     await page.locator('dialog .name', { hasText: 'letter.pdf' }).waitFor();
     await page.getByRole('button', { name: 'Let it go' }).click();
     const reminded = (await until(async () => (await saved(box)).items.find((i) => i.name === 'letter.pdf' && i.reminder))).reminder.shownAt;
@@ -153,7 +152,7 @@ test('twenty files from Explorer open one small window', async () => {
     seed: async () => ({}),
     args: async (box) => ['--add', await sampleFile(box, 'Downloads/f1.txt')],
   }, async ({ box, app, page }) => {
-    const env = { ...process.env, BESTBEFORE_DATA: box.data, BESTBEFORE_HOME: box.root, BESTBEFORE_NO_SYSTEM: '1' };
+    const env = { ...process.env, BESTBEFORE_DATA: box.data, BESTBEFORE_HOME: box.root, BESTBEFORE_NO_SYSTEM: '1', BESTBEFORE_QUIET: '1' };
     const root = path.join(import.meta.dirname, '..');
     const files = [];
     for (let i = 2; i <= 20; i += 1) files.push(await sampleFile(box, `Downloads/f${i}.txt`));
