@@ -153,10 +153,18 @@ function start() {
 
   // ---- settings ---------------------------------------------------------------
 
-  async function loadTexts() {
+  // All languages are read at the start. A change is then one step, so the window never gets
+  // the name of the new language together with the texts of the old one.
+  const locales = {};
+  async function loadLocales() {
+    await Promise.all(Object.keys(LANGUAGES).map(async (code) => {
+      locales[code] = JSON.parse(await fsp.readFile(path.join(config.ROOT, 'locales', `${code}.json`), 'utf8'));
+    }));
+  }
+
+  function useLanguage() {
     const language = settings().language ?? matchLanguage(app.getPreferredSystemLanguages());
-    const load = async (code) => JSON.parse(await fsp.readFile(path.join(config.ROOT, 'locales', `${code}.json`), 'utf8'));
-    texts = await load(language);
+    texts = locales[language];
     t = createTranslator(language, texts);
   }
 
@@ -173,8 +181,8 @@ function start() {
 
   async function changeSettings(change) {
     Object.assign(settings(), change);
+    if ('language' in change) useLanguage();
     await store.save();
-    if ('language' in change) await loadTexts();
     if ('theme' in change) windows.applyTheme(change.theme);
     if (['language', 'background', 'contextMenu', 'shortcut'].some((key) => key in change)) applySystem({ registry: true });
     push();
@@ -294,7 +302,8 @@ function start() {
       return;
     }
     await languageFromInstaller();
-    await loadTexts();
+    await loadLocales();
+    useLanguage();
     windows.applyTheme(settings().theme);
     windows.watchTheme();
     applySystem({ registry: true });

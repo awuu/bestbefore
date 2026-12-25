@@ -19,6 +19,12 @@ async function using(options, work) {
     running.page.setDefaultTimeout(20_000);
     await work({ box, ...running });
     assert.deepEqual(running.problems, []);
+  } catch (error) {
+    // Says why files stayed, which a timeout alone does not.
+    const state = await saved(box).catch(() => null);
+    for (const i of state?.items ?? []) console.error(`  ${i.name}: ask ${i.ask ?? '-'}, hold ${i.hold ?? '-'}`);
+    console.error('  settings:', JSON.stringify(state?.settings), 'problems:', running?.problems);
+    throw error;
   } finally {
     await running?.app.close().catch(() => {});
     await box.clean();
@@ -209,6 +215,25 @@ test('the interface is locked in: no Node, no network, no other files, no bad da
       node: 'undefinedundefined', network: true, badTerm: true, relativePath: true, extra: true, shortcut: true, source: 'refused',
     });
     problems.length = 0; // the refusals above are reported in the console on purpose
+  });
+});
+
+test('a new language reaches the whole window, even while something else is being saved', async () => {
+  await using({ seed: async (box) => ({ items: [await entry(box, 'Desktop/a.txt')] }) }, async ({ page }) => {
+    await page.getByRole('button', { name: 'Settings' }).click();
+    const titles = { ru: 'Настройки', 'zh-CN': '设置', pl: 'Ustawienia', en: 'Settings' };
+    for (let round = 0; round < 5; round++) {
+      for (const [language, title] of Object.entries(titles)) {
+        // Moving a date refreshes the window too. Some of these land in the middle of the change.
+        await page.evaluate(async (code) => {
+          const { items } = await window.app.state();
+          const change = window.app.settings({ language: code });
+          for (let i = 0; i < 8; i++) window.app.extend([items[0].id]);
+          await change;
+        }, language);
+        await page.getByRole('heading', { name: title, exact: true }).waitFor({ timeout: 3000 });
+      }
+    }
   });
 });
 
