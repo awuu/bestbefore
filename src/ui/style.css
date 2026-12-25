@@ -222,7 +222,7 @@ p.setting.issue { color: var(--ending-text); }
 .looker { position: relative; border-radius: 50%; transition: transform .25s var(--spring); }
 .looker:not(:disabled):hover { transform: scale(1.03); }
 .looker:not(:disabled):active { transform: scale(.97); }
-.looker-eye { position: absolute; right: -2px; bottom: -2px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--bg); display: grid; place-items: center; background: var(--strong); color: var(--on-strong); }
+.looker-eye { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--bg); display: grid; place-items: center; background: var(--strong); color: var(--on-strong); }
 .looker:disabled .looker-eye { display: none; }
 
 /* choosing a term */
@@ -271,7 +271,7 @@ p.setting.issue { color: var(--ending-text); }
 .picker-done .icon { color: var(--fresh-text); }
 
 /* first start */
-.welcome { height: 100%; padding: 76px 24px 24px; display: grid; gap: 14px; align-content: start; overflow: auto; }
+.welcome { height: 100%; grid-auto-rows: max-content; padding: 76px 24px 24px; display: grid; gap: 14px; align-content: start; overflow: auto; }
 .welcome > .ring { justify-self: start; margin-bottom: 8px; color: var(--text); }
 .welcome h1 { font-size: 28px; }
 .welcome > p { color: var(--soft-text); }

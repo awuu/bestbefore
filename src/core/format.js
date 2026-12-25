@@ -25,11 +25,11 @@ export function whenInWords(time, now, language, t) {
   return relative.format(days, 'day');
 }
 
-/** "Friday, 2 January 2026, 14:30". With `now`, the year is left out while it is the current one. */
+/** "Friday, 2 January 2026, 14:30". With `now` it is shorter: no year while it is the current one. */
 export function exactDate(time, language, now = null) {
   const sameYear = now !== null && new Date(now).getFullYear() === new Date(time).getFullYear();
   return formatter(Intl.DateTimeFormat, language, {
-    weekday: 'long', day: 'numeric', month: 'long', year: sameYear ? undefined : 'numeric', hour: 'numeric', minute: '2-digit',
+    weekday: now === null ? 'long' : 'short', day: 'numeric', month: 'long', year: sameYear ? undefined : 'numeric', hour: 'numeric', minute: '2-digit',
   }).format(time);
 }
 
