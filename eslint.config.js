@@ -15,7 +15,7 @@ export default [
     },
   },
   { files: ['src/core/**', 'src/main/**', 'test/**', 'e2e/**', 'scripts/**', '*.js'], languageOptions: { globals: globals.node } },
-  { files: ['src/ui/**'], languageOptions: { globals: globals.browser } },
+  { files: ['src/ui/**'], languageOptions: { globals: { ...globals.browser, app: 'readonly' } } },
   { files: ['**/*.cjs'], languageOptions: { sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } } },
   { files: ['e2e/**', 'scripts/**'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   {
