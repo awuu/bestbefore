@@ -182,8 +182,8 @@ function start() {
   async function changeSettings(change) {
     Object.assign(settings(), change);
     if ('language' in change) useLanguage();
-    await store.save();
     if ('theme' in change) windows.applyTheme(change.theme);
+    await store.save();
     if (['language', 'background', 'contextMenu', 'shortcut'].some((key) => key in change)) applySystem({ registry: true });
     push();
   }
